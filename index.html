@@ -1,23 +1,876 @@
 <!doctype html>
 <html lang="sk">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#252525" />
-    <link rel="icon" type="image/png" href="/nehaluz-bistro/favicon.png" />
-    <meta
-      name="description"
-      content="Nehaluz Bistro v Blatnom. Smash burgery, prílohy, omáčky a nápoje na osobný odber. Verejná ukážka webu a objednávania."
-    />
-    <meta name="robots" content="noindex,nofollow" />
-    <title>Nehaluz Bistro — Smash burgery v Blatnom</title>
-    <script type="module" crossorigin src="/nehaluz-bistro/assets/index-CyAukPFu.js"></script>
-    <link rel="stylesheet" crossorigin href="/nehaluz-bistro/assets/index-DnKHYfqw.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#110E09">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Nehaluz Bistro v Blatnom. Pozri sa, ako skladáme The Cheese Smash Double, a vyber si zo štyroch smash burgerov.">
+  <title>Nehaluz Bistro — Smash burgery v Blatnom</title>
+  <link rel="icon" type="image/webp" href="/nehaluz-bistro/brand/nehaluz-emblem-nav.webp">
+  <link rel="preload" href="/nehaluz-bistro/fonts/castoro-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/nehaluz-bistro/fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/nehaluz-bistro/media/nehaluz/mobile/start.webp" media="(max-width: 940px), (pointer: coarse) and (max-width: 1024px)" as="image" crossorigin>
+  <link rel="preload" href="/nehaluz-bistro/media/nehaluz/start.webp" media="(min-width: 941px) and (pointer: fine), (min-width: 1025px)" as="image" crossorigin>
+  <script>
+    // Keep existing shared menu, tracking and static demo admin links working.
+    function forwardBistroLink() {
+      if (/^#(\/admin|\/order\/|odhalenie|suroviny|tvoj-burger)/.test(location.hash))
+        location.replace("bistro.html" + location.search + location.hash);
+    }
+    forwardBistroLink();
+    addEventListener("hashchange", forwardBistroLink);
+  </script>
+
+  <style>@font-face{font-family:Castoro;font-style:normal;font-weight:400;font-display:block;src:url(/nehaluz-bistro/fonts/castoro-regular.woff2)format("woff2")}@font-face{font-family:Castoro;font-style:normal;font-weight:400;font-display:block;src:url(/nehaluz-bistro/fonts/castoro-regular-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Castoro;font-style:italic;font-weight:400;font-display:block;src:url(/nehaluz-bistro/fonts/castoro-italic.woff2)format("woff2")}@font-face{font-family:Castoro;font-style:italic;font-weight:400;font-display:block;src:url(/nehaluz-bistro/fonts/castoro-italic-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Jost;font-style:normal;font-weight:400 700;font-display:block;src:url(/nehaluz-bistro/fonts/jost-variable.woff2)format("woff2")}@font-face{font-family:Jost;font-style:normal;font-weight:400 700;font-display:block;src:url(/nehaluz-bistro/fonts/jost-variable-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}:root{--bg:#110e09;--ink:#f6eedc;--mus:#e3b23c;--dark:#17130f;--u:min(100vw / 1440, 100svh / 810);--type:Castoro, Georgia, serif;--ui:Jost, sans-serif;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;scrollbar-width:none}*{box-sizing:border-box}::-webkit-scrollbar{display:none}body,h1,h2,p{margin:0}body{font-family:var(--type);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}svg{fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;display:block}button,a{color:inherit;font:inherit;cursor:pointer;background:0 0;border:0;padding:0;text-decoration:none}:focus-visible{outline:2px solid var(--mus);outline-offset:5px}#nav button,#story button,.btn,.order,.links,.eb,.lab,.tag,#sections a{font:600 calc(13.5 * var(--u))/1 var(--ui);text-transform:uppercase;letter-spacing:.14em}.btn,.order{border:1.5px solid var(--mus);color:var(--mus);white-space:nowrap;border-radius:999px;justify-content:center;align-items:center;transition:background .2s,color .2s;display:inline-flex}.btn{height:calc(54 * var(--u));padding:0 calc(26 * var(--u));gap:calc(14 * var(--u));font-size:calc(15.5 * var(--u))}.btn svg{width:calc(22 * var(--u));height:calc(12 * var(--u));stroke-width:1.6px;overflow:visible}.order{height:calc(40 * var(--u));padding:0 calc(20 * var(--u));margin-left:calc(28 * var(--u));font-size:calc(13 * var(--u))}.solid,.btn:hover,.order:hover{color:var(--dark);background:var(--mus)}.solid:hover,#chat:hover{background:var(--ink);border-color:var(--ink)}.links a:hover,.place:hover,.icon:hover,.tag:hover,#sections a:hover{color:var(--mus)}#nav{z-index:20;width:100%;height:calc(64 * var(--u));padding:0 calc(28 * var(--u));text-shadow:0 1px 5px #110e0980;align-items:center;transition:background-color .25s,box-shadow .25s;display:flex;position:fixed;top:0;left:0}#nav.docked{background:#110e09f7;box-shadow:0 1px #f6eedc1a}#burger{width:calc(30 * var(--u));height:calc(20 * var(--u));flex-direction:column;justify-content:space-between;display:flex}#burger i{background:currentColor;border-radius:1px;width:100%;height:2px;display:block}.place{align-items:center;gap:calc(9 * var(--u));margin-left:calc(30 * var(--u));font-size:calc(22 * var(--u));letter-spacing:.035em;display:flex}.place svg{width:calc(19 * var(--u));color:var(--mus);stroke-width:1.7px}.wordmark{left:50%;top:calc(37 * var(--u));font:400 calc(34 * var(--u))/1 var(--type);letter-spacing:.02em;-webkit-text-stroke:.2px;white-space:nowrap;grid-template-columns:1fr auto 1fr;align-items:center;gap:.29em;display:grid;position:absolute;transform:translate(-50%,-50%)}.wordmark span:first-child{text-align:right}.wordmark img{border-radius:50%;width:1.72em;height:auto;margin-top:-.12em}.links{align-items:center;gap:calc(35 * var(--u));margin-left:auto;display:flex}#search{margin-left:calc(24 * var(--u));width:calc(26 * var(--u))}#chat{z-index:21;width:calc(72 * var(--u));aspect-ratio:1;bottom:calc(50svh - 392 * var(--u));right:calc(26 * var(--u));background:var(--mus);color:var(--dark);border-radius:50%;place-items:center;transition:background .2s;display:grid;position:fixed}#chat svg{width:44%}#sections{width:min(400px,90vw);color:var(--ink);overscroll-behavior:contain;background:#1c1710;border:1px solid #e3b23c60;margin:auto;padding:28px}dialog::backdrop{background:#0c0906cd}#sections h2{font:400 28px/1.2 var(--type);margin:0 32px 16px 0}#sections a{border-top:1px solid #f6eedc30;padding:17px 0;font-size:13px;display:block}#sections button{font:28px/44px var(--ui);width:44px;position:absolute;top:15px;right:12px}html:has(dialog[open]){overflow:hidden}#story{height:700svh}#stage{isolation:isolate;width:100%;height:100svh;position:sticky;top:0;overflow:hidden}#plate,#cv,.ui{pointer-events:none;position:absolute}#plate{opacity:0;-webkit-mask-image:linear-gradient(#0000,#000 16% 91%,#0000),linear-gradient(90deg,#0000,#000 3% 97%,#0000);mask-image:linear-gradient(#0000,#000 16% 91%,#0000),linear-gradient(90deg,#0000,#000 3% 97%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}#cv{width:100%;height:100%;inset:0}.ui{width:calc(1440 * var(--u));height:calc(810 * var(--u));margin:auto;inset:0}.ui a,.ui button{pointer-events:auto}.eb{font-size:calc(17.5 * var(--u));letter-spacing:.16em;color:var(--mus)}.h{font:400 calc(55 * var(--u))/1.02 var(--type);text-transform:uppercase;letter-spacing:-.008em;-webkit-text-stroke:.2px}.p{font:400 calc(25.5 * var(--u))/1.36 var(--type);color:#f6eedcdb}#s1a,#s1b,#s2t,#s3t,.lab,.tag{position:absolute}#s1a{left:calc(74 * var(--u));top:calc(218 * var(--u))}#u1 .h{font-size:calc(52.5 * var(--u));line-height:1.067}#s1a h1{margin-top:calc(26 * var(--u))}#s1a .btn{padding:0 calc(30 * var(--u));gap:calc(22 * var(--u));margin-top:calc(22 * var(--u))}#s1b{left:calc(988 * var(--u));top:calc(255 * var(--u))}#s1b h2{letter-spacing:.088em}#s1b .p{margin-top:calc(20 * var(--u));width:calc(380 * var(--u));text-wrap:pretty}#s1b .btn{display:none}#s2t,#arrows,.lab,#s3t,.tag{visibility:hidden}.title-window{-webkit-mask-image:linear-gradient(transparent calc(61 * var(--u)), black calc(74 * var(--u)));mask-image:linear-gradient(transparent calc(61 * var(--u)), black calc(74 * var(--u)));position:absolute;inset:0}#s2t{top:calc(74 * var(--u));text-align:center;text-shadow:0 1px 10px #0009;width:100%}#s2t .h{margin-top:calc(13 * var(--u));letter-spacing:.04em}.lab{align-items:center;gap:calc(12 * var(--u));white-space:nowrap;font-size:calc(18.5 * var(--u));letter-spacing:.15em;display:flex;transform:translateY(-50%)}.lab i{background:var(--ink);transform-origin:0;height:1.5px;display:block}#arrows{top:calc(50svh + 47 * var(--u));width:100%;position:fixed;left:0}#arrows button{width:calc(20 * var(--u));position:absolute;transform:translateY(-50%)}#arrows button:before,#burger:before{content:"";position:absolute;inset:-12px}#burger{position:relative}#prev{left:calc(28 * var(--u))}#next{right:calc(28 * var(--u))}#arrows svg{width:100%;height:calc(40 * var(--u));stroke-width:2px}#s3t{top:calc(84 * var(--u));left:calc(76 * var(--u))}#s3t .h{letter-spacing:.045em}#s3t p{margin-top:calc(-4 * var(--u));font:italic calc(31 * var(--u))/1.2 var(--type)}#s3t .btn{margin-top:calc(24 * var(--u));padding:0 calc(34 * var(--u));height:calc(55 * var(--u))}.tag{align-items:center;gap:calc(8 * var(--u));font-size:calc(17 * var(--u));letter-spacing:.15em;text-indent:.15em;white-space:nowrap;text-align:center;flex-direction:column;line-height:1;display:flex}.tag b{font-weight:inherit}.tag:after{content:"";height:calc(20 * var(--u));background:currentColor;width:1.5px}#dash{gap:calc(16 * var(--u));left:50%;top:calc(50% + 388 * var(--u));display:flex;position:absolute;transform:translate(-50%)}#dash i{width:calc(44 * var(--u));background:#f6eedcd9;height:2.5px;transition:background .4s}#dash i.active{background:var(--mus)}#film-controls,#movie{display:none}@media (prefers-reduced-motion:no-preference) and (width>=941px) and (pointer:fine){.reveal{opacity:0}}@media (prefers-reduced-motion:reduce){*{transition:none!important}}@media (width<=940px),(pointer:coarse) and (width<=1024px){:root{--u:1px;--top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--left:env(safe-area-inset-left,0px);--right:env(safe-area-inset-right,0px);-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}a,button{touch-action:manipulation}#story{height:100svh}#stage{height:100%;position:relative}#movie{aspect-ratio:4/3;pointer-events:none;transform-origin:0 0;width:min(220%,960px);display:block;position:absolute;top:0;left:0;-webkit-mask-image:linear-gradient(#0000,#0003 10%,#000 31% 93%,#0000);mask-image:linear-gradient(#0000,#0003 10%,#000 31% 93%,#0000)}#stage:not(.playing) #movie{opacity:0}#stage.playing #movie{transition:transform .88s cubic-bezier(.4,0,.2,1)}#stage.playing #movie.landing{opacity:0;transition:transform .9s cubic-bezier(.45,0,.25,1),opacity .32s .58s}#stage.playing :is(#u1,#s2t,#s3t,.lab,.tag,#plate){transition:opacity .38s,visibility .38s}#stage.playing #s2t{transition-delay:.25s}#stage.playing #s2t,#stage.playing #u1,#stage.playing #s3t{transform:none!important}#stage.playing .tag{transform:translate(-50%,-.5em)!important}#stage.playing #cv{opacity:0}#stage.playing #movie.landing~#cv{opacity:1;transition:opacity .32s .58s}#stage.playing:has(#movie.landing) #plate{transition-delay:.45s}#stage.playing #movie.landing~#u3 .tag{transition-delay:.6s}#dash{display:none}#film-controls{bottom:calc(12px + var(--bottom));left:max(10px,var(--left));align-items:center;gap:10px;display:flex;position:absolute}#film-controls[hidden],#film-toggle[hidden],#film-toggle[hidden]+.film-track{display:none}#film-toggle{width:44px;height:44px;color:var(--mus);place-items:center;display:grid}#film-toggle svg{stroke-width:2px;fill:currentColor;width:20px}#film-toggle .play,#film-toggle.paused .pause{display:none}#film-toggle.paused .play{display:block}.film-track{background:#f6eedc45;width:clamp(46px,18vw,112px);height:2px}.film-track i{background:var(--mus);transform-origin:0;height:100%;transition:transform .26s linear;display:block;transform:scaleX(0)}#film-controls a{min-height:44px;font:600 12px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;align-items:center;gap:7px;padding:0 10px;display:flex}#film-controls a svg{stroke-width:1.7px;width:15px}body:has(.floating-cart) #film-controls{top:calc(64px + var(--top));bottom:auto;right:max(16px,var(--right));left:auto}body:has(.floating-cart) #film-controls :is(a,.film-track){display:none}.ui{width:100%;height:100%}#nav{height:calc(64px + var(--top));padding:var(--top) max(16px,var(--right)) 0 max(18px,var(--left))}#burger{width:24px;height:16px}#burger:before{inset:-14px -10px}.links,.place,#search,#s1a .btn,#s1b h2,#arrows{display:none}.wordmark{left:45.5%;top:calc(32px + var(--top));gap:.22em;min-height:44px;font-size:clamp(14px,4.1vw,26px)}.wordmark img{width:2em}.order{letter-spacing:.11em;height:34px;margin-left:auto;padding:0 11px;font-size:10px;position:relative}.order:before{content:"";position:absolute;inset:-6px 0}#chat{width:52px;right:max(16px,var(--right));bottom:calc(16px + var(--bottom))}#sections{max-height:calc(100dvh - var(--top) - var(--bottom) - 24px);padding:24px;overflow-y:auto}#sections a{letter-spacing:.09em;min-height:44px;padding-block:14px;line-height:1.3}.eb{font-size:clamp(11px,3vw,14px)}#u1 .h,#s1b h2,#s3t .h{letter-spacing:normal;font-size:clamp(29px,min(9.2vw,4.4svh),52px);line-height:1.05}#s1a,#s3t{left:22px;top:calc(84px + var(--top))}#s1a h1,#s2t .h{margin-top:12px}#s1b{top:auto;bottom:calc(72px + var(--bottom));left:22px;right:22px}body:has(.floating-cart) #s1b{bottom:calc(86px + var(--bottom))}#s1b .p{width:auto;max-width:365px;margin:0;font-size:clamp(16px,2.45vw,19px);line-height:1.4}#s3t .btn,#s1b .btn{gap:14px;height:44px;margin-top:16px;padding:0 20px;font-size:12px;display:inline-flex}.title-window{-webkit-mask-image:linear-gradient(transparent calc(52px + var(--top)), black calc(68px + var(--top)));mask-image:linear-gradient(transparent calc(52px + var(--top)), black calc(68px + var(--top)))}#s2t{top:calc(84px + var(--top))}#s2t .h{letter-spacing:normal;font-size:clamp(22px,5.6vw,42px)}.lab{letter-spacing:.1em;gap:7px;font-size:10.5px}.lab span.extra{display:none}#s3t p{margin-top:2px;font-size:19px}#s3t .btn{margin-top:14px}.tag{letter-spacing:.08em;text-indent:.08em;gap:4px;font-size:clamp(8px,2.4vw,10.5px)}.tag:before{content:"";width:var(--target-width,20vw);height:var(--target-height,88px);position:absolute;top:-10px;left:50%;transform:translate(-50%)}.tag:after{width:1px;height:8px}.tag span{display:none}}@media (width<=360px){.wordmark{font-size:12.5px;left:46%}.order{padding:0 8px;font-size:9px}.lab{font-size:9px}}@media (width<=940px) and (height<=660px){#s1a,#s2t,#s3t{top:calc(68px + var(--top))}#s1b{bottom:calc(58px + var(--bottom))}#film-controls{bottom:calc(6px + var(--bottom))}body:has(.floating-cart) #s1b{bottom:calc(74px + var(--bottom))}#s1a h1{margin-top:6px}#s1b .p{max-width:100%;font-size:14px}#s1b .btn,#s3t .btn{height:44px;margin-top:9px}#chat{width:44px}}@media (width<=940px) and (orientation:landscape),(pointer:coarse) and (width<=1024px) and (orientation:landscape){#s1a,#s3t{top:max(23%,68px);left:max(3%,var(--left))}#s1b{left:auto;right:max(2%,var(--right));width:min(27%,30% - var(--right));top:25%;bottom:auto}#s1b .p{font-size:clamp(12px,1.95vw,16px);line-height:1.3}#s1b .btn{gap:6px;height:44px;padding:0 12px;font-size:11px}#u1 .h,#s3t .h{font-size:clamp(19px,min(3.75vw,7.7svh),40px)}#s2t{top:66px}#s2t .h{margin-top:5px;font-size:20px}#s3t p{font-size:15px}#s3t .btn{height:44px;padding:0 14px;font-size:11px}#film-controls{bottom:var(--bottom);gap:2px}.film-track{width:10vw}#chat{width:44px}}</style>
+  <script type="module" crossorigin src="/nehaluz-bistro/assets/index-CL5E6fJ2.js"></script>
+  <link rel="modulepreload" crossorigin href="/nehaluz-bistro/assets/App-CA1gRqLu.js">
+  <link rel="stylesheet" crossorigin href="/nehaluz-bistro/assets/index-BLiqo2RL.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs><path id="arrow" d="M0 6h20M15 1l5 5-5 5"/></defs>
+  </svg>
+  <nav id="nav" aria-label="Hlavná navigácia">
+    <button id="burger" class="icon" aria-label="Otvoriť navigáciu" aria-haspopup="dialog" aria-controls="sections"><i></i><i></i><i></i></button>
+    <a class="place" href="#kontakt">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>
+      BLATNÉ
+    </a>
+    <a class="wordmark" href="#story" aria-label="Nehaluz Bistro — domov"><span>NEHALUZ</span><img src="/nehaluz-bistro/brand/nehaluz-emblem-nav.webp" width="144" height="130" alt=""><span>BISTRO</span></a>
+    <div class="links">
+      <a href="?category=burgery#menu">Burgery</a>
+      <a href="?category=prilohy#menu">Prílohy</a>
+      <a href="?category=napoje#menu">Nápoje</a>
+    </div>
+    <a class="order" href="#menu">Objednať</a>
+    <a id="search" class="icon" href="?search=1#menu" aria-label="Hľadať v menu">
+      <svg viewBox="0 0 26 26" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 6 6"/></svg>
+    </a>
+  </nav>
+
+  <main>
+  <div id="story">
+    <div id="stage">
+      <picture>
+        <source media="(max-width: 940px), (pointer: coarse) and (max-width: 1024px)" srcset="/nehaluz-bistro/media/nehaluz/mobile/lineup.webp">
+        <img id="plate" src="/nehaluz-bistro/media/nehaluz/lineup.webp" alt="" decoding="async" fetchpriority="low">
+      </picture>
+      <video id="movie" muted playsinline disablepictureinpicture preload="none" aria-hidden="true"></video>
+      <canvas id="cv" role="img" aria-label="Ilustračný film. The Cheese Smash Double sa skladá vrstvu po vrstve a pristane medzi ďalšími tromi burgermi Nehaluz Bistro."></canvas>
+      <section id="u1" class="ui" aria-labelledby="heading">
+        <div id="s1a">
+          <p class="eb reveal">01 — Náš burger</p>
+          <h1 class="h reveal" id="heading">The Cheese<br>Smash<br>Double.</h1>
+          <a class="btn reveal" href="?product=original-smash&amp;size=double#menu">Objednať <svg viewBox="0 0 22 12" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <div id="s1b">
+          <h2 class="h reveal">Z grilu<br>do ruky.</h2>
+          <p class="p reveal">Dve porcie írskeho hovädzieho, roztopený čedar, chrumkavá cibuľa a naša remuláda v maslovej žemli.</p>
+          <a class="btn reveal" href="?product=original-smash&amp;size=double#menu">Objednať <svg viewBox="0 0 22 12" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="ui" id="u2" aria-labelledby="build">
+        <div class="title-window">
+          <div id="s2t">
+            <p class="eb">02 — Zloženie</p>
+            <h2 class="h" id="build">Chuť v každej vrstve.</h2>
+          </div>
+        </div>
+        <div class="lab"><i></i><span>Maslová žemľa</span></div>
+        <div class="lab"><i></i><span>BBQ <span class="extra">a horčica</span></span></div>
+        <div class="lab"><i></i><span>Dvojitý smash</span></div>
+        <div class="lab"><i></i><span>Uhorky <span class="extra">a remuláda</span></span></div>
+        <div id="arrows">
+          <button class="icon" id="prev" aria-label="Predchádzajúci záber"><svg viewBox="0 0 26 44" aria-hidden="true"><path d="M24 2L3 22l21 20"/></svg></button>
+          <button class="icon" id="next" aria-label="Ďalší záber"><svg viewBox="0 0 26 44" aria-hidden="true"><path d="M2 2l21 20L2 42"/></svg></button>
+        </div>
+      </section>
+      <section id="u3" class="ui" aria-labelledby="choice">
+        <div id="s3t">
+          <h2 class="h" id="choice">Vyber si<br>svoj smash.</h2>
+          <p>Štyri chute z Blatného.</p>
+          <a class="btn solid" href="#menu">Celé menu <svg viewBox="0 0 22 12" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+        <a class="tag" href="?product=bacon-smash#menu"><b>Baconator<span> Smash</span></b></a>
+        <a class="tag" href="?product=original-smash&amp;size=double#menu"><b>The Cheese<span> Smash</span></b></a>
+        <a class="tag" href="?product=chilli-smash#menu"><b>Smokey Hot<span> Smash</span></b></a>
+        <a class="tag" href="?product=truffled-smash#menu"><b>Truffled<span> Smash</span></b></a>
+      </section>
+      <div id="dash" aria-hidden="true"><i class="active"></i><i></i><i></i></div>
+      <div id="film-controls" hidden>
+        <button id="film-toggle" aria-label="Pozastaviť animáciu" aria-controls="movie">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="pause" d="M7 5h2v14H7zM15 5h2v14h-2z"/>
+            <path class="play" d="M7 4l12 8-12 8z"/>
+          </svg>
+        </button>
+        <span class="film-track" aria-hidden="true"><i></i></span>
+        <a href="#menu">Menu <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14m-6-6 6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div id="shop"></div>
+  </main>
+
+  <button id="chat" aria-label="Objednať cez chat" aria-controls="contact" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" stroke-width="1.9" aria-hidden="true"><path d="M4 5.5h16v10.5H10l-4.5 3.5V16H4z"/></svg>
+  </button>
+  <dialog id="sections" aria-labelledby="menu-title" data-lenis-prevent>
+    <button aria-label="Zavrieť navigáciu">×</button>
+    <h2 id="menu-title">Nehaluz Bistro</h2>
+    <a href="#story" data-position="0">The Cheese Smash Double</a>
+    <a href="#build" data-position=".46">Zloženie burgera</a>
+    <a href="#choice" data-position="1">Naše burgery</a>
+    <a href="#menu">Jedálny lístok</a>
+    <a href="?category=prilohy#menu">Prílohy</a>
+    <a href="?category=napoje#menu">Nápoje</a>
+    <a href="#chat">Objednať cez chat</a>
+    <a href="#pribeh">O bistre</a>
+    <a href="#kontakt">Kontakt a otváracie hodiny</a>
+  </dialog>
+  <script>
+    function createFilm(urls, onChange, onIntroReady) {
+      function decoderWorker() {
+        importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js')
+        const canvas = new OffscreenCanvas(1600, 900)
+        const ctx = canvas.getContext('2d', { alpha: false })
+
+        async function decode(key, url) {
+          const response = await fetch(url, { mode: 'cors', signal: AbortSignal.timeout(15000) })
+          if (!response.ok) throw new Error('Film: ' + response.status)
+          const buffer = await response.arrayBuffer()
+          buffer.fileStart = 0
+
+          const file = MP4Box.createFile()
+          const samples = []
+          let config
+          file.onReady = ({ videoTracks: [track] }) => {
+            const { avcC } = file.getTrackById(track.id).mdia.minf.stbl.stsd.entries[0]
+            const stream = new DataStream(undefined, 0, DataStream.BIG_ENDIAN)
+            avcC.write(stream)
+            config = {
+              codec: track.codec,
+              codedWidth: track.video.width,
+              codedHeight: track.video.height,
+              description: stream.buffer.slice(8)
+            }
+            file.setExtractionOptions(track.id, null, { nbSamples: track.nb_samples })
+            file.start()
+          }
+          file.onSamples = (_, __, batch) => samples.push(...batch)
+          file.appendBuffer(buffer)
+          file.flush()
+          if (!samples.length) throw new Error('No film samples')
+
+          const jobs = []
+          const decoder = new VideoDecoder({
+            error: error => console.warn(error),
+            output(frame) {
+              const i = Math.round(frame.timestamp * 25 / 1e6)
+              ctx.drawImage(frame, 0, 0, 1600, 900)
+              frame.close()
+              jobs.push(canvas.convertToBlob({ type: 'image/jpeg', quality: .9 })
+                .then(blob => postMessage({ key, i, blob })))
+            }
+          })
+          try {
+            decoder.configure(config)
+            // Keep only a handful of full-size frames in flight during JPEG encoding.
+            for (const sample of samples) {
+              if (decoder.decodeQueueSize > 4) await new Promise(resolve => decoder.ondequeue = resolve)
+              if (jobs.length >= 5) await Promise.all(jobs.splice(0))
+              decoder.decode(new EncodedVideoChunk({
+                type: sample.is_sync ? 'key' : 'delta',
+                timestamp: Math.round(sample.cts * 1e6 / sample.timescale),
+                data: sample.data
+              }))
+            }
+            await decoder.flush()
+            await Promise.all(jobs)
+          } finally {
+            if (decoder.state !== 'closed') decoder.close()
+          }
+        }
+
+        onmessage = async ({ data: { key, url } }) => {
+          try { await decode(key, url) }
+          catch (error) { console.warn('Film ' + key, error) }
+          postMessage({ done: true })
+        }
+      }
+
+      const failed = new Set()
+      const blobs = { a: [], b: [], c: [] }
+      const cache = new Map()
+      const pending = new Set()
+      let requested
+
+      function prepare(key, i) {
+        const id = key + i
+        const blob = blobs[key][i]
+        if (!blob || cache.has(id) || pending.has(id) || pending.size >= 16) return
+        pending.add(id)
+        createImageBitmap(blob).then(bitmap => {
+          if (cache.size === 60) {
+            const oldest = cache.keys().next().value
+            cache.get(oldest).close()
+            cache.delete(oldest)
+          }
+          cache.set(id, bitmap)
+        }, () => { delete blobs[key][i] }).finally(() => {
+          pending.delete(id)
+          onChange()
+        })
+      }
+
+      function take(id) {
+        const image = cache.get(id)
+        if (!image) return null
+        cache.delete(id)
+        cache.set(id, image)
+        return image
+      }
+
+      function frame(key, index, direction = 1) {
+        requested = key
+        const t = Math.max(0, Math.min(105, index))
+        const i = Math.floor(t)
+        let available = i
+        while (available >= 0 && !blobs[key][available]) available--
+        prepare(key, available)
+        for (let n = 1; n <= 8; n++) prepare(key, i + n * direction)
+        for (let n = 1; n <= 3; n++) prepare(key, i - n * direction)
+
+        const current = take(key + i)
+        const second = current && i < 105 ? take(key + (i + 1)) : null
+        let first = current
+        while (!first && available >= 0) first = take(key + available--)
+        return { first, second, exact: !!current, alpha: second ? t - i : 0 }
+      }
+
+      function unavailable() {
+        Object.keys(urls).forEach(key => failed.add(key))
+        onIntroReady()
+      }
+      function start() {
+        if (!self.Worker || !self.VideoDecoder || !self.createImageBitmap || !self.OffscreenCanvas) {
+          unavailable()
+          return
+        }
+        const source = URL.createObjectURL(new Blob(['(', decoderWorker.toString(), ')()'], { type: 'text/javascript' }))
+        let worker
+        try { worker = new Worker(source) }
+        catch { unavailable(); return }
+        finally { URL.revokeObjectURL(source) }
+
+        let key = 'a'
+        let timeout = setTimeout(stop, 15000)
+        function ready() {
+          if (!timeout) return
+          clearTimeout(timeout)
+          timeout = 0
+          onIntroReady()
+        }
+        function stop() {
+          for (const name in urls) if (!blobs[name].length) failed.add(name)
+          worker.terminate()
+          onChange()
+          ready()
+          key = null
+        }
+        worker.onerror = event => {
+          event.preventDefault()
+          stop()
+        }
+        worker.onmessage = ({ data }) => {
+          if (!key) return
+          if (data.blob) {
+            blobs[data.key][data.i] = data.blob
+            if (data.key === requested) onChange()
+            return
+          }
+          if (!blobs[key].length) failed.add(key)
+          if (key === 'a') {
+            ready()
+            key = 'b'
+          } else if (key === 'b') key = 'c'
+          else return stop()
+          worker.postMessage({ key, url: urls[key] })
+        }
+        worker.postMessage({ key, url: urls[key] })
+      }
+      queueMicrotask(start)
+      return { frame, failed }
+    }
+
+    const $ = id => document.getElementById(id);
+    const all = selector => [...document.querySelectorAll(selector)];
+    const stage = $("stage"), cv = $("cv"), plate = $("plate");
+    const ctx = cv.getContext("2d");
+    const labels = all(".lab"), tags = all(".tag");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const narrow = matchMedia("(max-width: 940px), (pointer: coarse) and (max-width: 1024px)");
+    const clamp = t => Math.max(0, Math.min(1, t));
+    const seg = (v, a, b) => clamp((v - a) / (b - a));
+    const mix = (a, b, t) => a + (b - a) * t;
+    const smooth = t => t * t * (3 - 2 * t);
+    const easeOut = t => 1 - (1 - t) ** 3;
+    const ease = t => t < .5 ? 4*t*t*t : 1 - (-2*t + 2) ** 3 / 2;
+
+    // Choose once so rotating a phone never downloads another set of movies.
+    const mobileFilm = narrow.matches;
+    const connection = navigator.connection;
+    const saveData = connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType || "");
+    const directEntry = ["#menu","#kontakt","#pribeh","#chat"].includes(location.hash);
+    const movie = $("movie"), toggle = $("film-toggle"), controls = $("film-controls");
+    const inlinePlayback = !!movie.canPlayType('video/mp4; codecs="avc1.64001F"');
+    let decodeUnavailable = false;
+    const useStills = () => reduce.matches || saveData || decodeUnavailable || (narrow.matches && !inlinePlayback);
+    const nativeFilm = mobileFilm || useStills() || directEntry;
+    let W, H, u, distance, phone, portrait, plateBox, introBox, buildHeight;
+    let dirty = true, introStart = null, introDone = nativeFilm;
+    let previous = -1, direction = 1, lenis;
+    let animation = 0;
+    function schedule() {
+      if (!animation && !document.hidden) animation = requestAnimationFrame(tick);
+    }
+    const invalidate = () => { dirty = true; schedule(); };
+    const asset = name => new URL("media/nehaluz/" + (mobileFilm ? "mobile/" : "") + name, document.baseURI).href;
+    function still(file) {
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = invalidate;
+      img.src = asset(file);
+      return img;
+    }
+    const start = still("start.webp"), stack = still("stack.webp?v=2");
+    const layers = still("layers.webp"), finish = still("finish.webp"), matte = still("matte.png");
+    const urls = {a: asset("a.mp4?v=2"), b: asset("b.mp4?v=2"), c: asset("c.mp4")};
+    // Only the desktop story needs random access to individual frames.
+    const film = nativeFilm ? { frame: () => ({}), failed: new Set(["b","c"]) } : createFilm(urls, invalidate, () => {
+      if (!introDone) introStart = performance.now();
+      invalidate();
+    });
+
+    function visible(el, alpha, rise) {
+      el.style.opacity = alpha;
+      el.style.visibility = alpha > 0 ? "visible" : "hidden";
+      if (rise !== undefined) el.style.transform = "translateY(" + rise + "px)";
+    }
+
+    function measure() {
+      W = stage.clientWidth;
+      H = stage.clientHeight;
+      if (!W || !H) return;
+      phone = narrow.matches;
+      portrait = phone && W <= H;
+      u = phone ? 1 : Math.min(W / 1440, H / 810);
+      distance = phone ? 0 : $("story").offsetHeight - H;
+      document.documentElement.style.setProperty("--u", u + "px");
+      buildHeight = $("s2t").offsetHeight;
+      const dpr = Math.min(devicePixelRatio || 1, mobileFilm ? Math.min(1.6,Math.sqrt(1000000/(W*H))) : 2);
+      const width = Math.round(W*dpr), height = Math.round(H*dpr);
+      if (cv.width !== width || cv.height !== height) {
+        cv.width = width;
+        cv.height = height;
+      }
+      ctx.setTransform(width / W, 0, 0, height / H, 0, 0);
+      ctx.imageSmoothingQuality = mobileFilm ? "medium" : "high";
+
+      // The four plinths were rendered with the front one empty.
+      // Centre and floor are measured in the finished plate, including its margins.
+      let pw = 1440 * u, py = H/2 - 405*u + 95*u, px = (W - pw)/2;
+      if (portrait) {
+        const top = $("s3t").offsetTop + $("s3t").offsetHeight + 24;
+        pw = Math.min(1.04 * W, (H - top - 40) * 16/9);
+        px = (W - pw)/2;
+        py = (top + H - 70 - pw * 9/16)/2;
+        const upper = $("s1a").offsetTop + $("s1a").offsetHeight;
+        const lower = $("s1b").offsetTop;
+        introBox = { width: Math.min(2.2 * W, Math.max(100,lower-upper-20) / .438), cy: (upper+lower)/2 };
+      } else if (phone) {
+        pw = Math.min(.69 * W, (H - 65) * 16/9);
+        px = W - pw;
+        py = (H + 55 - pw * 9/16)/2;
+        introBox = { width: Math.min(W * 1.24, (H-106)/.44), cy: H/2+24 };
+      }
+      plateBox = { x: px, y: py, w: pw, h: pw*9/16 };
+      Object.assign(plate.style, { left: px+"px", top: py+"px", width: pw+"px", height: plateBox.h+"px" });
+      const gap = phone ? 22/plateBox.h : .062;
+      $("u3").style.setProperty("--target-width", Math.max(44,pw*.202) + "px");
+      $("u3").style.setProperty("--target-height", (plateBox.h*.35+36) + "px");
+      const coords = [[.148, .382-gap], [.372, .418-gap], [.603, .292-gap], [.857, .373-gap]];
+      tags.forEach((tag,i) => {
+        const [x,y] = coords[i];
+        tag.style.left = px + x*pw - (W - $("u3").offsetWidth)/2 + "px";
+        tag.style.top = py + y*plateBox.h - (H - $("u3").offsetHeight)/2 + "px";
+      });
+      const expanded = framing(1, 1);
+      // Track the actual edges of bun, BBQ ribbon, second patty and pickle chips.
+      [[.60,.237], [.561,.364], [.608,.625], [.59,.754]].forEach(([x,y],i) => {
+        const a = expanded.x + x*expanded.w + (phone ? 7 : 12*u);
+        const b = phone ? Math.max(a + 9, .655*W) : W/2 + 240*u;
+        labels[i].style.left = a - (phone ? 0 : (W-1440*u)/2) + "px";
+        labels[i].style.top = expanded.y + y*expanded.h - (phone ? 0 : (H-810*u)/2) + "px";
+        labels[i].firstElementChild.style.width = b-a + "px";
+      });
+      invalidate();
+    }
+
+    function framing(k, assembled, s = .45) {
+      if (phone) {
+        const labelSpace = smooth(seg(s,.30,.39)) * (1-smooth(seg(s,.57,.65)));
+        const burst = smooth(seg(s,.068,.19)) * (1-smooth(seg(s,.30,.36)));
+        const framingWidth = 2.2 - .88*burst;
+        const expandedWidth = Math.min(framingWidth*W, (H - buildHeight - (portrait ? 138 : 93)) / .405);
+        const introWidth = mix(introBox.width, Math.min(2.48*W, introBox.width*1.35), assembled);
+        const w = mix(introWidth, expandedWidth, k);
+        const h = w*9/16;
+        const cx = mix(.493, portrait ? .363 : .405, k * labelSpace)*W;
+        const cy = mix(introBox.cy, Math.max(.53*H, (H + buildHeight + (portrait ? 44 : 39))/2), k);
+        return { x: cx-.493*w, y: cy-mix(mix(.514,.543,assembled),.515,k)*h, w, h };
+      }
+      const w = mix(1394,1445,k)*u;
+      return {
+        x: W/2 + mix(4,-16,k)*u - mix(.492,.48,k)*w,
+        y: H/2 + mix(-425-64*assembled, -356, k)*u,
+        w, h: w*9/16
+      };
+    }
+
+    function landOnPlate(box,t) {
+      const {x,y,w,h} = box, p = plateBox;
+      const scale = (.227*p.w) / (.346*w);
+      const cx = mix(x + .493*w, p.x + .372*p.w, t);
+      const cy = mix(y + .53*h, p.y + .782*p.h - (.833-.53)*h*scale, t);
+      const k = mix(1, scale, t);
+      return { x: cx-.493*w*k, y: cy-.53*h*k, w: w*k, h: h*k };
+    }
+
+    function draw(source, alpha, box, stretch) {
+      if (!source || alpha <= 0) return;
+      const {x,y,w,h} = box;
+      ctx.globalAlpha = alpha;
+      if (stretch && y > 0) {
+        const width = source.naturalWidth || source.videoWidth || source.width;
+        const height = source.naturalHeight || source.videoHeight || source.height;
+        ctx.drawImage(source,0,0,width,height*2/900,x,0,w,y+.5);
+      }
+      ctx.drawImage(source,x,y,w,h);
+      ctx.globalAlpha = 1;
+    }
+
+    const bg = "#110e09";
+    function feather({x,y,w,h}) {
+      const d = Math.max(40, w*.04);
+      function edge(a,b,c,e,left,top,width,height) {
+        const g = ctx.createLinearGradient(a,b,c,e);
+        g.addColorStop(0,bg);
+        g.addColorStop(1,"rgba(17,14,9,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(left,top,width,height);
+      }
+      if (x + d > 0) edge(x,0,x+d,0,x-1,0,d+1,H);
+      if (x + w - d < W) edge(x+w,0,x+w-d,0,x+w-d,0,d+1,H);
+      if (y + h - d < H) edge(0,y+h,0,y+h-d,0,y+h-d,W,d+1);
+    }
+
+    function maskBurger(box, land) {
+      const {x,y,w,h} = box;
+      const radius = mix(3, matte.naturalWidth ? 1.55 : 1, clamp(land*3));
+      ctx.save();
+      ctx.globalCompositeOperation = "destination-in";
+      ctx.translate(x+.493*w, y+.53*h);
+      ctx.scale(.2*w*radius, .36*h*radius);
+      const grad = ctx.createRadialGradient(0,0,0,0,0,1);
+      grad.addColorStop(.8, "black");
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.fillRect(-6,-6,12,12);
+      ctx.restore();
+      // The precise silhouette preserves the slate rim and both adjacent burgers.
+      if (matte.naturalWidth) {
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-in";
+        draw(matte,1,box,false);
+        ctx.restore();
+      }
+    }
+
+    // Some mobile codecs advance the playback clock but supply no pixels to
+    // canvas. All three films have a bright bun in the centre of every frame.
+    // Check once per video and keep the poster until a real frame is available.
+    function hasPixels(video) {
+      if (video.hasPicture) return true;
+      if (video.readyState < 2 || !video.videoWidth) return false;
+      const sample = document.createElement("canvas");
+      sample.width = 32;
+      sample.height = 18;
+      const tiny = sample.getContext("2d", { willReadFrequently: true });
+      try {
+        tiny.drawImage(video,0,0,32,18);
+        const pixels = tiny.getImageData(0,0,32,18).data;
+        video.hasPicture = pixels.some((channel,i) => i % 4 === 0 && channel > 110);
+      } catch { video.hasPicture = false; }
+      if (!video.hasPicture && (video.paused || video.currentTime > .4)) {
+        decodeUnavailable = true;
+        invalidate();
+      }
+      return video.hasPicture;
+    }
+    function endIntro() {
+      introDone = true;
+      invalidate();
+    }
+
+    // The scrubbed clips load only when needed. Keep the last completed seek
+    // during decoding and fall back to stills on an unsupported codec or outage.
+    const videos = {};
+    function nativeFrame(key, index) {
+      if (useStills()) return null;
+      if (phone || mobileFilm) return null;
+      if (!film.failed.has(key)) return null;
+      let video = videos[key];
+      if (!video) {
+        video = videos[key] = document.createElement("video");
+        video.muted = video.defaultMuted = video.playsInline = true;
+        video.preload = "auto";
+        video.onloadeddata = video.onseeked = () => {
+          if (!hasPixels(video)) return;
+          const last = video.lastFrame ??= document.createElement("canvas");
+          if (last.width !== video.videoWidth) { last.width = video.videoWidth; last.height = video.videoHeight; }
+          last.getContext("2d").drawImage(video,0,0,last.width,last.height);
+          video.lastTime = video.currentTime;
+          invalidate();
+        };
+        video.onerror = () => { video.lastFrame = null; invalidate(); };
+        video.src = urls[key];
+      }
+      const target = Math.round(index) / 25;
+      if (video.readyState >= 2 && !video.seeking && !video.error && Math.abs(video.currentTime-target) > .019)
+        video.currentTime = target;
+      return Math.abs(video.lastTime-target) < .75 ? video.lastFrame : null;
+    }
+    function timeline(s, seconds) {
+      if (!s) return ["a", Math.min(105,seconds*25)];
+      if (s <= .55) return ["b", s < .30 ? s/.3*50 : 50+55*easeOut(seg(s,.30,.40))];
+      return ["c", 82.5*seg(s,.55,.75)];
+    }
+
+    function paint(s, seconds) {
+      const [key, index] = timeline(s,seconds);
+      const land = ease(seg(s,.75,.85));
+      const k = ease(seg(s,.02,.14));
+      const frame = framing(k, smooth(seg(seconds,2.96,4.04)),s);
+      const box = land ? landOnPlate(frame,land) : frame;
+      const seam = key === "c" && index < 12.5;
+      const previousFrame = seam && film.frame("b",105,-1);
+      const shot = phone ? {} : film.frame(key,index,direction);
+      const poster = key === "a" ? (seconds < 3 ? start : stack)
+        : key === "b" ? (index < 55 ? stack : layers)
+        : index < 25 ? layers : finish;
+      // Use the exact final still when fast scrolling overtakes clip C decoding.
+      let image = shot.first || (!land && nativeFrame(key,index));
+      if ((land || (key === "a" && introDone) || (key === "b" && index === 105))
+          && !shot.exact && poster.naturalWidth) image = poster;
+      if (!image) image = [poster,start,stack,finish].find(img => img.naturalWidth);
+      if (!image) return;
+      if (land) ctx.clearRect(0,0,W,H);
+      else {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0,0,W,H);
+      }
+      const stretch = (key === "b" && index >= 10 && index < 51) || (key === "c" && !land);
+      draw(image,1,box,stretch);
+      draw(shot.second,shot.alpha,box,stretch);
+      if (seam) {
+        const last = previousFrame.exact ? previousFrame.first : layers;
+        if (last?.width) draw(last,1-smooth(index/12.5),box,true);
+      }
+      if (land) maskBurger(box,land);
+      else {
+        feather(box);
+        if (stretch) {
+          // Keep the stream visible behind the masthead without losing type contrast.
+          const shadeHeight = key === "b" ? (phone ? 190 : H/2-160*u) : 114*u;
+          const shade = ctx.createLinearGradient(0,0,0,shadeHeight);
+          shade.addColorStop(0,"rgba(17,14,9,.65)");
+          shade.addColorStop(.52,"rgba(17,14,9,.47)");
+          shade.addColorStop(1,"rgba(17,14,9,0)");
+          ctx.fillStyle = shade;
+          ctx.fillRect(0,0,W,shadeHeight);
+        }
+      }
+    }
+
+    function updateText(s) {
+      const fade = (a,b) => smooth(seg(s,a,b));
+      visible($("u1"), 1-fade(.02,.085), -seg(s,0,.1)*60*u);
+      const leave = seg(s,.60,.72);
+      visible($("s2t"),fade(.06,.12)*(1-smooth(leave)),
+        26*u*(1-easeOut(seg(s,.06,.13))) - ease(leave)*.28*H);
+      labels.forEach((label,i) => {
+        const p = seg(s,.36+.012*i,.4+.012*i);
+        visible(label,smooth(p)*(1-fade(.555,.585)));
+        label.firstElementChild.style.transform = "scaleX(" + (.2+.8*easeOut(p)) + ")";
+      });
+      visible($("arrows"),fade(.10,.14)*(1-fade(.58,.66)));
+      visible($("dash"),1-fade(.68,.76));
+      $("dash").children[0].classList.toggle("active",s<.08);
+      $("dash").children[1].classList.toggle("active",s>=.08);
+      visible(plate,fade(.765,.845));
+      visible($("s3t"),fade(.80,.88),30*u*(1-easeOut(seg(s,.8,.88))));
+      tags.forEach((tag,i) => {
+        const p = seg(s,.83+.01*i,.89+.01*i);
+        visible(tag,smooth(p));
+        tag.style.transform = "translate(-50%,calc(-.5em + " + 10*(1-easeOut(p)) + "px))";
+      });
+    }
+
+    // On phones the browser presents one continuous movie directly. The
+    // media clock cues the typography and a handful of CSS camera moves.
+    // There is no frame seeking or video-to-canvas copy on scroll.
+    const progress = controls.querySelector("i");
+    const overlayOpen = () => document.querySelector("dialog[open], .modal-backdrop");
+    let mobileScene = 0, movieWanted = !directEntry, moviePhase = -1;
+    let suspended = false;
+    function showToggle(paused) {
+      toggle.classList.toggle("paused", paused);
+      toggle.setAttribute("aria-label", paused ? "Prehrať animáciu" : "Pozastaviť animáciu");
+    }
+    function setScene(s) {
+      movieWanted = false;
+      movie.pause();
+      stage.classList.remove("playing");
+      movie.classList.remove("landing");
+      moviePhase = -1;
+      mobileScene = s;
+      showToggle(true);
+      progress.style.transform = "scaleX(0)";
+      updateText(s);
+      invalidate();
+    }
+    function positionMovie(box) {
+      // The top quarter of the encoded 4:3 video extends the 16:9 master.
+      movie.style.transform = "translate3d(" + box.x + "px," + (box.y - box.h/3) + "px,0) scale(" + box.w / Math.min(W*2.2,960) + ")";
+    }
+    function cueMovie(resize = false) {
+      if (!phone || (moviePhase < 0 && !movieWanted)) return;
+      const t = movie.currentTime;
+      if (!hasPixels(movie)) {
+        if (decodeUnavailable) { toggle.hidden = true; setScene(0); }
+        return;
+      }
+      progress.style.transform = "scaleX(" + clamp(t / movie.duration) + ")";
+      // Times correspond to the three holds encoded by scripts/nehaluz/mobile.mjs.
+      const phase = t < 2.95 ? 0 : t < 5.7 ? 1 : t < 7.85 ? 2 : t < 8.95 ? 3
+        : t < 12.35 ? 4 : t < 13.25 ? 5 : t < 15.7 ? 6 : 7;
+      if (phase === moviePhase && !resize) return;
+      moviePhase = phase;
+      const s = [0,0,.2,.34,.46,.60,.75,1][phase];
+      updateText(s);
+      const box = phase < 2 ? framing(0,phase) : framing(1,1,phase === 2 ? .2 : phase <= 4 ? .46 : .75);
+      const landing = phase === 7;
+      positionMovie(landing ? landOnPlate(box,1) : box);
+      if (landing) paint(1,4.2);
+      movie.classList.toggle("landing", landing);
+      stage.classList.add("playing");
+    }
+    function pauseMovie() {
+      movieWanted = false;
+      movie.pause();
+      showToggle(true);
+      invalidate();
+    }
+    function syncMovie() {
+      if (!phone || !movieWanted || useStills()) return;
+      if (scrollY > 8 || overlayOpen()) { pauseMovie(); return; }
+      if (document.hidden) {
+        suspended = true;
+        movie.pause();
+        return;
+      }
+      suspended = false;
+      if (!movie.src) {
+        movie.muted = movie.defaultMuted = movie.playsInline = true;
+        movie.src = new URL("media/nehaluz/mobile/story.mp4",document.baseURI).href;
+      }
+      showToggle(false);
+      if (movie.paused) movie.play().catch(error => {
+        if (error.name !== "AbortError" && movieWanted && !suspended) pauseMovie();
+      });
+    }
+    function startMovie() {
+      setScene(0);
+      if (useStills()) return;
+      if (movie.currentTime) movie.currentTime = 0;
+      movieWanted = true;
+      syncMovie();
+    }
+    toggle.onclick = () => {
+      if (movieWanted) { pauseMovie(); return; }
+      if (scrollY > 8) scrollTo({top:0, behavior:"instant"});
+      if (moviePhase < 0 || movie.ended) startMovie();
+      else { movieWanted = true; syncMovie(); }
+    };
+    movie.onplaying = movie.ontimeupdate = () => cueMovie();
+    movie.onpause = () => {
+      if (!movie.ended && movie.paused && movieWanted && !suspended && !document.hidden) pauseMovie();
+    };
+    movie.onerror = () => { decodeUnavailable = true; toggle.hidden = true; setScene(0); };
+    movie.onended = () => {
+      if (!phone || !movieWanted) return;
+      setScene(1);
+      const menu = $("menu");
+      if (menu && scrollY <= 8 && !document.hidden && !overlayOpen() && !useStills()) {
+        menu.scrollIntoView({behavior: "smooth", block: "start"});
+      }
+    };
+
+    function motion() {
+      if (useStills() || narrow.matches) {
+        lenis?.destroy();
+        lenis = null;
+      }
+      if (useStills()) {
+        endIntro();
+        all(".reveal").forEach(el => el.getAnimations().forEach(a => a.finish()));
+      } else if (!narrow.matches && window.Lenis && !lenis) {
+        lenis = new Lenis({
+          duration: 1.35,
+          smoothWheel: true,
+          easing: t => Math.min(1,1.001 - Math.pow(2,-10*t))
+        });
+        syncOverlays();
+      }
+      controls.hidden = !narrow.matches;
+      toggle.hidden = useStills();
+      if (narrow.matches && useStills()) setScene(0);
+      invalidate();
+    }
+    function jump(s) {
+      if (phone) {
+        scrollTo({top:0, behavior:"instant"});
+        if (!s) startMovie();
+        else setScene(s);
+        return;
+      }
+      const top = s * distance;
+      if (lenis) lenis.scrollTo(top,{duration: 1.2});
+      else scrollTo({top,behavior: reduce.matches ? "instant" : "smooth"});
+    }
+    $("prev").onclick = () => jump(.3);
+    $("next").onclick = () => jump(.4);
+    function syncOverlays() {
+      if (phone) syncMovie();
+      if (overlayOpen()) lenis?.stop();
+      else lenis?.start();
+    }
+    const sections = $("sections");
+    $("burger").onclick = () => { sections.showModal(); syncOverlays(); };
+    sections.querySelector("button").onclick = () => sections.close();
+    sections.onclick = e => { if (e.target === sections) sections.close(); };
+    sections.onclose = syncOverlays;
+    window.bistroScroll = {
+      syncOverlays,
+      to(element, immediate = false) {
+        if (phone && element !== $("story")) pauseMovie();
+        syncOverlays();
+        const top = element.getBoundingClientRect().top + scrollY - $("nav").offsetHeight;
+        if (lenis) {
+          lenis.resize();
+          lenis.scrollTo(top, { immediate, duration: .85 });
+        } else scrollTo({top, behavior: immediate || narrow.matches || useStills() ? "instant" : "smooth"});
+      }
+    };
+    all("[data-position], .wordmark").forEach(a => a.onclick = e => {
+      e.preventDefault();
+      $("sections").close();
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      lenis?.start();
+      jump(Number(a.dataset.position || 0));
+    });
+
+    function tick(now) {
+      animation = 0;
+      lenis?.raf(now);
+      $("nav").classList.toggle("docked", scrollY > distance + 16);
+      if (phone) {
+        if (movieWanted && scrollY > 8) pauseMovie();
+        if (dirty) {
+          dirty = false;
+          if (moviePhase >= 0) cueMovie(true);
+          else {
+            updateText(mobileScene);
+            positionMovie(framing(0,0));
+            paint(mobileScene,movieWanted ? 0 : 4.2);
+          }
+        }
+        return;
+      }
+      const s = clamp(scrollY/distance);
+      if (s > 0 && !introDone) endIntro();
+      if (previous !== s) {
+        direction = s > previous ? 1 : -1;
+        previous = s;
+        updateText(s);
+        dirty = true;
+      }
+      const seconds = introDone ? 4.2 : introStart === null ? 0 : Math.max(0,(now-introStart)/1000);
+      const animating = !introDone && introStart !== null;
+      if ((dirty || animating) && scrollY <= distance + H) {
+        dirty = false;
+        paint(s,seconds);
+      }
+      if (seconds >= 4.2 && !introDone) endIntro();
+      if (lenis || animating) schedule();
+    }
+    const entrances = all(".reveal");
+    setTimeout(() => {
+      entrances.forEach(el => { el.style.opacity = 1; });
+    },2600);
+    document.fonts.ready.then(() => {
+      measure();
+      if (mobileFilm || useStills() || entrances[0].style.opacity) return;
+      entrances.filter(el => el.offsetWidth).forEach((el,i) => {
+        el.animate([{opacity:0,transform:"translateY(16px)"},{opacity:1,transform:"none"}], {
+          duration:1000, delay:150+i*80, easing:"cubic-bezier(.2,.7,.2,1)", fill:"forwards"
+        });
+      });
+    });
+    reduce.addEventListener("change",motion);
+    narrow.addEventListener("change",() => {
+      measure();
+      previous = -1;
+      movie.pause();
+      stage.classList.remove("playing");
+      moviePhase = -1;
+      motion();
+      if (phone && movieWanted) syncMovie();
+    });
+    addEventListener("resize",measure);
+    addEventListener("scroll", schedule, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      syncMovie();
+      if (document.hidden) {
+        cancelAnimationFrame(animation);
+        animation = 0;
+      } else invalidate();
+    });
+    if (!mobileFilm && !useStills()) {
+      const script = document.createElement("script");
+      script.async = true;
+      script.src = "https://unpkg.com/lenis@1.1.13/dist/lenis.min.js";
+      script.onload = motion;
+      document.head.appendChild(script);
+    }
+    measure();
+    motion();
+    if (phone) {
+      showToggle(!movieWanted);
+      syncMovie();
+    }
+  </script>
+</body>
 </html>
